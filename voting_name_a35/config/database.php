@@ -2,10 +2,10 @@
 declare(strict_types=1);
 require_once __DIR__ . '/app.php';
 
-$host = "sql310.infinityfree.com";
-$db   = "if0_43788888_voting35";
-$user = "if0_43788888";
-$pass = "shintakuasa";
+$host = '127.0.0.1';
+$db   = 'voting_name_a35';
+$user = 'root';
+$pass = '';
 $charset = 'utf8mb4';
 
 $dsn = "mysql:host={$host};dbname={$db};charset={$charset}";
