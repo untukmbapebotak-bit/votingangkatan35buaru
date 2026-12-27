@@ -1,0 +1,52 @@
+CREATE DATABASE IF NOT EXISTS voting_name_a35 CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE voting_name_a35;
+
+CREATE TABLE IF NOT EXISTS admins (
+ id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+ username VARCHAR(60) NOT NULL UNIQUE,
+ password_hash VARCHAR(255) NOT NULL,
+ created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS students (
+ id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+ full_name VARCHAR(150) NOT NULL,
+ class_name VARCHAR(80) NOT NULL,
+ pin_hash VARCHAR(255) NULL,
+ pin_display VARCHAR(12) NULL,
+ created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+ UNIQUE KEY unique_student (full_name, class_name),
+ INDEX idx_class (class_name)
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS candidates (
+ id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+ name VARCHAR(120) NOT NULL,
+ description TEXT NULL,
+ is_active TINYINT(1) NOT NULL DEFAULT 1,
+ sort_order INT NOT NULL DEFAULT 0,
+ created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS votes (
+ id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+ student_id BIGINT UNSIGNED NOT NULL UNIQUE,
+ candidate_id INT UNSIGNED NOT NULL,
+ created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+ CONSTRAINT fk_vote_student FOREIGN KEY(student_id) REFERENCES students(id) ON DELETE RESTRICT,
+ CONSTRAINT fk_vote_candidate FOREIGN KEY(candidate_id) REFERENCES candidates(id) ON DELETE RESTRICT,
+ INDEX idx_candidate (candidate_id)
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS settings (
+ setting_key VARCHAR(100) PRIMARY KEY,
+ setting_value TEXT NOT NULL
+) ENGINE=InnoDB;
+
+INSERT INTO admins(username,password_hash)
+VALUES('admin','$2y$12$e/JgukIZSTjMIh2UoS1sp.1k7qTCXKVy/SKtQdypR8CIYMFDEs03y')
+ON DUPLICATE KEY UPDATE username=username;
+
+INSERT INTO settings(setting_key,setting_value) VALUES
+('voting_open','0'),('gas_url','')
+ON DUPLICATE KEY UPDATE setting_key=VALUES(setting_key);

@@ -1,0 +1,1 @@
+</main><footer class="footer">© <?= date('Y') ?> <?= e(APP_NAME) ?> · Suarakan pilihanmu, tentukan identitas angkatanmu.</footer></body></html>
